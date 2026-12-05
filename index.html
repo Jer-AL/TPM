@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A community-submitted catalog of firearm models."
+    />
+    <meta name="theme-color" content="#f5f4f0" />
+    <title>Model Register — Community Catalog</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Model Register home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-copy">
+            <strong>MODEL REGISTER</strong>
+            <span>COMMUNITY CATALOG</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#catalog">Catalog</a>
+          <a href="#register">Register a model</a>
+        </nav>
+        <span class="local-indicator">
+          <span class="indicator-dot" aria-hidden="true"></span>
+          LOCAL DEMO
+        </span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A COMMUNITY INDEX</p>
+            <h1 id="page-title">A catalog of<br />registered <em>models.</em></h1>
+            <p class="hero-description">
+              Browse the community-submitted model directory or add a model with
+              a short description and your name.
+            </p>
+          </div>
+          <aside class="total-card" aria-label="Registered model count">
+            <div class="total-card-top">
+              <span class="total-icon" aria-hidden="true">#</span>
+              <span class="total-caption">CATALOG TOTAL</span>
+            </div>
+            <strong id="registered-count">0</strong>
+            <span class="total-label">registered models</span>
+            <div class="total-rule"></div>
+            <span class="total-foot">COUNT UPDATES WHEN A MODEL IS ADDED</span>
+          </aside>
+          <div class="hero-index" aria-hidden="true">MR / 01</div>
+        </section>
+
+        <section class="content-grid" aria-label="Model catalog and registration">
+          <section class="catalog-panel" id="catalog" aria-labelledby="catalog-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">THE DIRECTORY</p>
+                <h2 id="catalog-title">Registered models</h2>
+              </div>
+              <span class="catalog-count" id="catalog-count">0 entries</span>
+            </div>
+
+            <div class="catalog-tools">
+              <label class="search-field" for="model-search">
+                <span aria-hidden="true" class="search-icon">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <circle cx="8.8" cy="8.8" r="5.6"></circle>
+                    <path d="m13 13 4 4"></path>
+                  </svg>
+                </span>
+                <span class="sr-only">Search models, descriptions, or contributors</span>
+                <input
+                  id="model-search"
+                  type="search"
+                  placeholder="Search the catalog..."
+                  autocomplete="off"
+                />
+                <kbd>/</kbd>
+              </label>
+            </div>
+
+            <div id="model-list" class="model-list" aria-live="polite"></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <span class="empty-mark" aria-hidden="true">—</span>
+              <h3>No models registered yet</h3>
+              <p>Be the first to add a model to this catalog.</p>
+              <a href="#register" class="text-link">Register a model <span aria-hidden="true">↗</span></a>
+            </div>
+            <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+            <div class="catalog-bottom">
+              <span class="catalog-bottom-mark" aria-hidden="true"></span>
+              <span>Community-submitted entries</span>
+              <span class="catalog-bottom-note">BROWSER-LOCAL DEMO</span>
+            </div>
+          </section>
+
+          <aside class="register-panel" id="register" aria-labelledby="register-title">
+            <div class="register-heading">
+              <span class="form-step">01 <span>/</span> NEW ENTRY</span>
+              <h2 id="register-title">Register a model</h2>
+              <p>Add the model details and the name you’d like displayed with your entry.</p>
+            </div>
+
+            <form id="registration-form">
+              <div class="field">
+                <label for="contributor-name">Your name <span>*</span></label>
+                <input
+                  id="contributor-name"
+                  name="contributorName"
+                  type="text"
+                  maxlength="60"
+                  autocomplete="name"
+                  placeholder="e.g. Alex Morgan"
+                  required
+                />
+                <small class="field-hint">Displayed as the contributor for this entry.</small>
+              </div>
+
+              <div class="field">
+                <label for="model-name">Model name <span>*</span></label>
+                <input
+                  id="model-name"
+                  name="modelName"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Enter the model name"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="model-description">Description <span>*</span></label>
+                  <span class="character-limit">UP TO 500 CHARACTERS</span>
+                </div>
+                <textarea
+                  id="model-description"
+                  name="description"
+                  rows="5"
+                  maxlength="500"
+                  placeholder="Provide a brief, factual description of the model..."
+                  required
+                ></textarea>
+                <div class="field-footer">
+                  <small class="field-hint">Keep the description concise and factual.</small>
+                  <small id="description-count" class="description-count">0 / 500</small>
+                </div>
+              </div>
+
+              <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+              <button class="submit-button" type="submit">
+                <span>Add to catalog</span>
+                <span class="submit-arrow" aria-hidden="true">↗</span>
+              </button>
+              <p class="privacy-note">
+                <span aria-hidden="true">i</span>
+                This demo saves entries only in this browser. It is not a shared registry.
+              </p>
+            </form>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MODEL REGISTER <span class="footer-divider">/</span> COMMUNITY CATALOG</span>
+        <span>LOCAL PROTOTYPE <span class="footer-divider">·</span> NO SERVER STORAGE</span>
+      </footer>
+    </div>
+  </body>
+</html>
